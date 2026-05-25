@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verano 2026 ☀️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Destellos flotantes (luz solar) -->
+    <div id="particulas-container"></div>
+
+    <!-- ===================== SPLASH SCREEN ===================== -->
+    <div id="splash-screen">
+        <div class="splash-content">
+
+            <div class="splash-iconos-top">
+                <span>🌊</span><span>☀️</span><span>🌊</span>
+            </div>
+
+            <p class="splash-para">este verano</p>
+
+            <h1 class="splash-titulo">
+                Verano
+                <span class="splash-titulo-grande">2026</span>
+            </h1>
+
+            <div class="splash-separador">· · · ☀️ · · ·</div>
+
+            <p class="splash-mensaje">
+                Ocho planes, un montón de ganas y toda la pandilla.<br>
+                Sin excusas, sin aplazar más.<br>
+                Este verano lo hacemos todo.
+            </p>
+
+            <div class="splash-emojis">
+                <span>🏊</span>
+                <span>💦</span>
+                <span>🛍️</span>
+                <span>🌅</span>
+                <span>🍖</span>
+                <span>🏖️</span>
+            </div>
+
+            <button id="btn-empezar" onclick="iniciarAventura()">
+                ¡A por el verano! ☀️
+            </button>
+
+            <p class="splash-firma">— la pandilla os espera —</p>
+        </div>
+
+        <div class="splash-olas"></div>
+    </div>
+
+    <!-- ===================== PANTALLA DE TRANSICIÓN ===================== -->
+    <div id="transition-screen" class="oculto">
+        <div class="transicion-sol-wrap">
+            <div class="sol-rayos"></div>
+            <div class="sol-emoji">☀️</div>
+        </div>
+        <p class="transicion-texto">Preparando el verano...</p>
+    </div>
+
+    <!-- ===================== MAPA PRINCIPAL ===================== -->
+    <div id="map-screen" class="oculto">
+
+        <header class="mapa-header">
+            <div class="header-deco">🌊</div>
+            <div class="header-center">
+                <h2 class="mapa-titulo">Verano 2026</h2>
+                <p class="mapa-subtitulo">La pandilla · Ocho planes que no se aplazan más</p>
+            </div>
+            <div class="header-deco">🌴</div>
+        </header>
+
+        <p class="instrucciones-mapa">Toca cada plan y descubre lo que os espera ☀️</p>
+
+        <div id="el-mapa">
+
+            <!-- Rutas SVG entre paradas -->
+            <svg class="rutas-svg" viewBox="0 0 1200 680" preserveAspectRatio="xMidYMid meet">
+                <path d="M108,122 Q240,68 372,75"   stroke="#FF8C5A" stroke-width="3" stroke-dasharray="14,9" fill="none" opacity="0.7"/>
+                <path d="M372,75  Q504,50 636,122"  stroke="#FF8C5A" stroke-width="3" stroke-dasharray="14,9" fill="none" opacity="0.7"/>
+                <path d="M636,122 Q774,75 912,88"   stroke="#FF8C5A" stroke-width="3" stroke-dasharray="14,9" fill="none" opacity="0.7"/>
+                <path d="M912,88  Q1080,210 1020,354" stroke="#FF8C5A" stroke-width="3" stroke-dasharray="14,9" fill="none" opacity="0.6"/>
+                <path d="M1020,354 Q960,450 780,442" stroke="#FF8C5A" stroke-width="3" stroke-dasharray="14,9" fill="none" opacity="0.6"/>
+                <path d="M780,442 Q618,470 456,422"  stroke="#FF8C5A" stroke-width="3" stroke-dasharray="14,9" fill="none" opacity="0.6"/>
+                <path d="M456,422 Q300,440 144,388"  stroke="#FF8C5A" stroke-width="3" stroke-dasharray="14,9" fill="none" opacity="0.6"/>
+            </svg>
+
+            <!-- ── PARADA 1 · Piscina ── -->
+            <div class="parada" id="parada-1" style="left:9%;top:18%" onclick="mostrarPlan(1)">
+                <div class="parada-pulso"></div>
+                <div class="parada-cuerpo">
+                    <div class="parada-emoji">🏊</div>
+                </div>
+                <div class="parada-nombre">Día de Piscina</div>
+                <div class="parada-num">01</div>
+            </div>
+
+            <!-- ── PARADA 2 · Campo ── -->
+            <div class="parada" id="parada-2" style="left:31%;top:11%" onclick="mostrarPlan(2)">
+                <div class="parada-pulso"></div>
+                <div class="parada-cuerpo">
+                    <div class="parada-emoji">🌾</div>
+                </div>
+                <div class="parada-nombre">Día de Campo</div>
+                <div class="parada-num">02</div>
+            </div>
+
+            <!-- ── PARADA 3 · Explorar ── -->
+            <div class="parada" id="parada-3" style="left:53%;top:18%" onclick="mostrarPlan(3)">
+                <div class="parada-pulso"></div>
+                <div class="parada-cuerpo">
+                    <div class="parada-emoji">🧭</div>
+                </div>
+                <div class="parada-nombre">Explorar</div>
+                <div class="parada-num">03</div>
+            </div>
+
+            <!-- ── PARADA 4 · Málaga ── -->
+            <div class="parada" id="parada-4" style="left:76%;top:13%" onclick="mostrarPlan(4)">
+                <div class="parada-pulso"></div>
+                <div class="parada-cuerpo">
+                    <div class="parada-emoji">🛍️</div>
+                </div>
+                <div class="parada-nombre">Viaje a Málaga</div>
+                <div class="parada-num">04</div>
+            </div>
+
+            <!-- ── PARADA 5 · Pistolas de agua ── -->
+            <div class="parada" id="parada-5" style="left:85%;top:52%" onclick="mostrarPlan(5)">
+                <div class="parada-pulso"></div>
+                <div class="parada-cuerpo">
+                    <div class="parada-emoji">💦</div>
+                </div>
+                <div class="parada-nombre">Batalla de Agua</div>
+                <div class="parada-num">05</div>
+            </div>
+
+            <!-- ── PARADA 6 · Playa ── -->
+            <div class="parada" id="parada-6" style="left:65%;top:65%" onclick="mostrarPlan(6)">
+                <div class="parada-pulso"></div>
+                <div class="parada-cuerpo">
+                    <div class="parada-emoji">🏖️</div>
+                </div>
+                <div class="parada-nombre">Día de Playa</div>
+                <div class="parada-num">06</div>
+            </div>
+
+            <!-- ── PARADA 7 · Barbacoa ── -->
+            <div class="parada" id="parada-7" style="left:38%;top:62%" onclick="mostrarPlan(7)">
+                <div class="parada-pulso"></div>
+                <div class="parada-cuerpo">
+                    <div class="parada-emoji">🍖</div>
+                </div>
+                <div class="parada-nombre">Barbacoa</div>
+                <div class="parada-num">07</div>
+            </div>
+
+            <!-- ── PARADA 8 · Atardecer ── -->
+            <div class="parada" id="parada-8" style="left:12%;top:57%" onclick="mostrarPlan(8)">
+                <div class="parada-pulso"></div>
+                <div class="parada-cuerpo">
+                    <div class="parada-emoji">🌅</div>
+                </div>
+                <div class="parada-nombre">Atardecer</div>
+                <div class="parada-num">08</div>
+            </div>
+
+            <!-- Decoraciones flotantes del mapa -->
+            <div class="mapa-deco" style="left:3%;top:4%">🌴</div>
+            <div class="mapa-deco" style="right:3%;top:5%">🌞</div>
+            <div class="mapa-deco flotante" style="left:44%;top:38%">🦀</div>
+            <div class="mapa-deco flotante" style="left:22%;top:42%">🌺</div>
+            <div class="mapa-deco flotante" style="left:67%;top:43%">🏄</div>
+            <div class="mapa-deco flotante" style="left:88%;top:78%">🌊</div>
+            <div class="mapa-deco flotante" style="left:6%;top:82%">🍹</div>
+            <div class="mapa-deco flotante" style="left:50%;top:83%">⛱️</div>
+            <div class="mapa-deco flotante" style="right:4%;top:20%">🎾</div>
+
+        </div>
+
+        <div class="contador-planes">
+            <span class="contador-icon">☀️</span>
+            <span id="contador-num">0</span>
+            <span class="contador-texto">/ 8 planes desbloqueados</span>
+        </div>
+
+    </div>
+
+    <!-- ===================== POPUP DE PLAN ===================== -->
+    <div id="plan-popup" class="oculto">
+        <div class="popup-overlay" onclick="cerrarPopup()"></div>
+        <div class="popup-contenido">
+            <button class="popup-cerrar" onclick="cerrarPopup()">✕</button>
+
+            <div class="popup-emoji-grande" id="popup-emoji"></div>
+            <div class="popup-num-plan" id="popup-numero"></div>
+
+            <h3 class="popup-titulo" id="popup-titulo"></h3>
+            <div class="popup-sep">· · · ☀️ · · ·</div>
+            <p class="popup-descripcion" id="popup-descripcion"></p>
+            <div class="popup-tags" id="popup-tags"></div>
+
+            <button class="popup-aceptar" onclick="marcarYCerrar()">¡Me apunto! 🤙</button>
+        </div>
+    </div>
+
+    <!-- ===================== POPUP FINAL ===================== -->
+    <div id="popup-final" class="oculto">
+        <div class="popup-overlay" onclick="cerrarFinal()"></div>
+        <div class="popup-contenido final-contenido">
+            <div class="final-emoji">🎉</div>
+            <h2 class="final-titulo">¡El mejor verano nos espera!</h2>
+            <p class="final-mensaje">
+                Ocho planes. Toda la pandilla.<br>
+                Sin excusas, sin aplazar.<br>
+                Este verano ya no se nos escapa.
+            </p>
+            <div class="final-sep">☀️ · · · · · · · · · ☀️</div>
+            <button class="popup-aceptar" onclick="cerrarFinal()">¡Que empiece! 🔥</button>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
